@@ -3,56 +3,86 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tàu Lửa AR</title>
+  <title>Hai Đứa Trẻ - Thạch Lam | Trải Nghiệm Tàu Lửa AR</title>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
   <style>
+    :root {
+      --bg-night: #0b1120;
+      --bg-card: rgba(30, 41, 59, 0.72);
+      --border-soft: rgba(251, 191, 36, 0.22);
+      --gold: #fbbf24;
+      --gold-deep: #d97706;
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #0f172a;
-      color: #f8fafc;
-      height: 100dvh;
-      overflow: hidden;
+
+    html {
+      scroll-behavior: smooth;
     }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg-night) 55%);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Khu vực 3D & AR đầu trang */
+    .ar-hero {
+      position: relative;
+      width: 100%;
+      height: 72dvh;
+      min-height: 460px;
+      max-height: 760px;
+      background: #090d16;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
     model-viewer {
       width: 100%;
       height: 100%;
-      background-color: #0f172a;
+      background-color: #090d16;
       --poster-color: transparent;
     }
+
     .top-hint {
       position: absolute;
-      top: 16px;
+      top: 14px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(11, 17, 32, 0.82);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 8px 16px;
-      border-radius: 12px;
+      border-radius: 999px;
       font-size: 13px;
+      color: var(--text-muted);
       text-align: center;
       width: max-content;
-      max-width: 90vw;
+      max-width: 92vw;
       z-index: 10;
     }
+
     #ar-button {
       position: absolute;
-      bottom: 28px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
       color: #ffffff;
       border: none;
       border-radius: 999px;
-      padding: 14px 26px;
-      font-size: 16px;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.45);
+      padding: 13px 24px;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(234, 88, 12, 0.45);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -60,35 +90,358 @@
       white-space: nowrap;
       z-index: 10;
     }
+
     #ar-button:active {
       transform: translateX(-50%) scale(0.96);
+    }
+
+    /* Khung nội dung văn học */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    /* Thẻ tiêu đề + ảnh bìa */
+    .book-header {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .book-cover {
+      width: 170px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      object-fit: cover;
+    }
+
+    .book-meta .badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .book-meta h1 {
+      font-size: 28px;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .book-meta .author {
+      font-size: 16px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .book-meta .lead {
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    /* Thanh điều hướng nhanh các phần */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .toc a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 7px 13px;
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+
+    .toc a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Thẻ nội dung từng mục */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 22px 20px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      color: var(--gold);
+      border-left: 4px solid var(--gold);
+      padding-left: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 16.5px;
+      color: #fde68a;
+      margin: 16px 0 8px;
+    }
+
+    .card p {
+      margin-bottom: 12px;
+      font-size: 15.5px;
+      color: var(--text-main);
+      text-align: justify;
+    }
+
+    .card ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .card li {
+      margin-bottom: 10px;
+      font-size: 15.5px;
+      color: var(--text-main);
+    }
+
+    .quote {
+      color: #fcd34d;
+      font-style: italic;
+    }
+
+    /* Nút quay lại xem tàu AR ở cuối trang */
+    .bottom-cta {
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    .btn-back-ar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);
+    }
+
+    @media (max-width: 640px) {
+      .ar-hero {
+        height: 62dvh;
+        min-height: 400px;
+      }
+      .book-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 16px;
+      }
+      .book-cover {
+        width: 155px;
+      }
+      .book-meta h1 {
+        font-size: 24px;
+      }
+      .card p {
+        text-align: left;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="top-hint">
-    Vuốt để xoay 3D • Bấm nút bên dưới để đưa tàu ra không gian thật
-  </div>
 
-  <model-viewer
-    id="train-viewer"
-    src="tau-lua.glb"
-    alt="Mô hình 3D chuyến tàu lửa đang chạy"
-    ar
-    ar-modes="webxr scene-viewer quick-look"
-    ar-scale="auto"
-    ar-placement="floor"
-    camera-controls
-    touch-action="pan-y"
-    autoplay
-    shadow-intensity="1"
-    exposure="1"
-    environment-image="neutral"
-  >
-    <button slot="ar-button" id="ar-button">
-      🚆 Xem trong không gian thực (AR)
-    </button>
-  </model-viewer>
+  <!-- Phần 1: Mô hình 3D & AR chuyến tàu đêm -->
+  <section class="ar-hero" id="top-ar">
+    <div class="top-hint">
+      Vuốt để xoay mô hình 3D • Cuộn xuống dưới để đọc giới thiệu tác phẩm
+    </div>
+
+    <model-viewer
+      id="train-viewer"
+      src="tau-lua.glb?v=4"
+      alt="Mô hình 3D chuyến tàu lửa đang chạy"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      ar-scale="auto"
+      ar-placement="floor"
+      camera-controls
+      touch-action="pan-y"
+      autoplay
+      shadow-intensity="1"
+      exposure="1.2"
+      environment-image="neutral"
+    >
+      <button slot="ar-button" id="ar-button">
+        🚆 Xem chuyến tàu trong không gian thực (AR)
+      </button>
+    </model-viewer>
+  </section>
+
+  <!-- Phần 2: Hình ảnh & Nội dung giới thiệu tác phẩm -->
+  <main class="container">
+    <header class="book-header">
+      <img src="hai-dua-tre.jpg" alt="Bìa sách Hai đứa trẻ - Thạch Lam" class="book-cover" />
+      <div class="book-meta">
+        <span class="badge">Ngữ văn • Trải nghiệm đọc kết hợp AR</span>
+        <h1>Giới thiệu tác phẩm “Hai đứa trẻ”</h1>
+        <div class="author">Tác giả: Thạch Lam (1910 – 1942)</div>
+        <p class="lead">
+          Khám phá bức tranh phố huyện nghèo lúc chiều tàn và khoảnh khắc chuyến tàu đêm từ Hà Nội đi qua — biểu tượng của ánh sáng và khát vọng đổi đời trong trang văn giàu chất thơ của Thạch Lam.
+        </p>
+      </div>
+    </header>
+
+    <nav class="toc">
+      <a href="#phan-1">I. Khái quát chung</a>
+      <a href="#phan-2">II. Nội dung tác phẩm</a>
+      <a href="#phan-3">III. Nghệ thuật kể chuyện</a>
+      <a href="#phan-4">IV. Nhân vật Liên</a>
+      <a href="#phan-5">V. Liên hệ Gió lạnh đầu mùa</a>
+    </nav>
+
+    <!-- I. Khái quát chung -->
+    <section class="card" id="phan-1">
+      <h2>I. Khái quát chung</h2>
+
+      <h3>1. Tác giả</h3>
+      <p>
+        Thạch Lam (1910–1942), tên thật là Nguyễn Tường Lân, là một nhà văn Việt Nam thuộc nhóm Tự Lực văn đoàn. Ngoài bút danh Thạch Lam, ông còn có các bút danh là Việt Sinh, Thiện Sỹ.
+      </p>
+      <p>
+        Buổi đầu, ông gia nhập Tự Lực văn đoàn do anh là Nguyễn Tường Tam sáng lập, rồi được phân công lo việc biên tập tuần báo <em>Phong hóa</em> và tờ <em>Ngày nay</em> của bút nhóm này. Đến tháng 2 năm 1935, ông được giao làm Chủ bút tờ <em>Ngày nay</em>.
+      </p>
+      <p>
+        Hầu hết sáng tác của Thạch Lam được đăng báo trước khi in thành sách. Trong đó, phải kể đến một số tác phẩm tiêu biểu như: <em>Gió lạnh đầu mùa</em> (tập truyện ngắn, Nhà xuất bản Đời nay, 1937), <em>Hà Nội băm sáu phố phường</em> (tùy bút, Nhà xuất bản Đời nay, 1943), <em>Ngày mới</em> (truyện dài, Nhà xuất bản Đời nay, 1939).
+      </p>
+      <p>
+        Thạch Lam là một cây bút thiên về tình cảm, hay ghi lại cảm xúc của mình trước số phận hẩm hiu của những người nghèo, nhất là những người phụ nữ trong xã hội cũ.
+      </p>
+
+      <h3>2. Tác phẩm</h3>
+      <p>
+        Truyện ngắn <strong>“Hai đứa trẻ”</strong> là tác phẩm nổi tiếng của nhà văn Thạch Lam, trích từ tập <em>“Nắng trong vườn”</em>. Tác phẩm khắc họa đời sống cơ cực của những người lao động nghèo ở một phố huyện nhỏ qua lăng kính của hai chị em Liên và An.
+      </p>
+      <p>
+        <strong>Hoàn cảnh sáng tác:</strong> Tác phẩm ra đời vào năm 1938, khi xã hội Việt Nam đang nằm dưới chế độ thuộc địa và đời sống nhân dân gặp nhiều khó khăn. Truyện được lấy cảm hứng từ tuổi thơ của Thạch Lam gắn liền với phố huyện Cẩm Giàng, tỉnh Hải Dương, nơi gia đình ông từng sống trong hoàn cảnh thiếu thốn. Kí ức về những năm tháng gắn liền với những cửa hàng nghèo, chuyến tàu đêm và những con người lặng lẽ mưu sinh đã trở thành chất liệu để ông sáng tác nên tác phẩm <em>“Hai đứa trẻ”</em>.
+      </p>
+      <p>
+        <strong>Chủ đề chính:</strong> Niềm thương xót sâu sắc của nhà văn đối với những kiếp người nghèo khổ sống lam lũ, quẩn quanh trong xã hội cũ.
+      </p>
+    </section>
+
+    <!-- II. Tìm hiểu nội dung tác phẩm -->
+    <section class="card" id="phan-2">
+      <h2>II. Tìm hiểu nội dung tác phẩm</h2>
+
+      <h3>1. Bức tranh thiên nhiên cảnh vật từ lúc chiều tàn cho đến đêm tối nơi phố huyện</h3>
+      <ul>
+        <li>
+          <strong>Âm thanh quen thuộc nơi làng quê yên ả:</strong> Xuất hiện trong truyện là <span class="quote">“tiếng trống thu không”</span>, <span class="quote">“văng vẳng tiếng ếch nhái kêu ran”</span> — tất cả hòa điệu như một bản nhạc gợi nỗi buồn man mác.
+        </li>
+        <li>
+          <strong>Hình ảnh đầy màu sắc:</strong> <span class="quote">“Phương tây đỏ rực như lửa cháy”</span>, <span class="quote">“những đám mây hồng như hòn than”</span>, <span class="quote">“Dãy tre làng trước mặt đen lại”</span>.
+        </li>
+        <li>
+          <strong>Hình ảnh cảnh chợ tàn:</strong> <span class="quote">“Người về hết”</span>, <span class="quote">“Một mùi âm ẩm bốc lên”</span>, <span class="quote">“Trên đất: rác rưởi, vỏ bưởi, vỏ thị, lá nhãn và lá mía”</span>.
+        </li>
+        <li>
+          <strong>Sự đối lập giữa hai gam màu sáng và tối:</strong> Bóng tối dày đặc, mênh mông, bao bọc khắp một vùng: <span class="quote">“Tối hết cả, con đường thăm thẳm ra sông, con đường ra chợ về nhà, các ngõ vào làng lại càng sẫm đen hơn nữa.”</span> Trong khi đó, vùng sáng chỉ mờ nhạt, nhỏ nhoi với <span class="quote">“khe sáng của những cửa hàng còn thức”</span>, <span class="quote">“quầng sáng thân mật của ngọn đèn chị Tí”</span>...
+        </li>
+      </ul>
+      <p>
+        Hình ảnh đầy màu sắc nhưng cũng tiêu điều, nghèo nàn lúc chiều tàn kết hợp với âm thanh làng quê thân quen đã gợi lên bức tranh chiều quê bình dị mà thấm đượm nỗi buồn. Đồng thời, sự đối lập giữa bóng tối mênh mông và nguồn sáng yếu ớt gợi suy ngẫm về những kiếp sống nhỏ bé, lay lắt trong đêm đen cuộc đời.
+      </p>
+
+      <h3>2. Cảnh đợi tàu</h3>
+      <ul>
+        <li>
+          <strong>Hai chị em Liên mong chờ đoàn tàu đến:</strong> Hai chị em không đợi tàu chỉ để bán được hàng mà đơn giản là muốn được nhìn thấy đoàn tàu. Đối với hai đứa trẻ, con tàu không chỉ là phương tiện giao thông mà là cả một thế giới khác hẳn cuộc sống mưu sinh tẻ nhạt hằng ngày.
+        </li>
+        <li>
+          <strong>Hình ảnh đoàn tàu đến và đi qua:</strong> Đoàn tàu xuất hiện với các toa đèn sáng trưng, sang trọng, đông khách cùng âm thanh huyên náo, đối lập hoàn toàn với khung cảnh tăm tối, đìu hiu nơi An và Liên đang ngồi.
+        </li>
+        <li>
+          <strong>Cảnh đoàn tàu đi để lại đêm tối:</strong> Qua tâm trạng của An và Liên, hình ảnh đoàn tàu rời đi được miêu tả tỉ mỉ theo trật tự thời gian: <span class="quote">“Những đóm than đỏ bay tung trên đường sắt”</span>, <span class="quote">“Những chiếc đèn xanh treo trên toa sau cùng, xa xa mãi rồi khuất sau rặng tre”</span>.
+        </li>
+      </ul>
+      <p>
+        Đối với chị em Liên, chuyến tàu đêm gợi nhớ những kỉ niệm tuổi thơ êm đềm tại Hà Nội. Đối với người dân phố huyện, đoàn tàu là biểu tượng cho sự sống mạnh mẽ, giàu sang, rực rỡ ánh sáng, đối lập với cuộc sống nghèo nàn, tối tăm, quẩn quanh của họ.
+      </p>
+    </section>
+
+    <!-- III. Phân tích nghệ thuật kể chuyện -->
+    <section class="card" id="phan-3">
+      <h2>III. Phân tích nghệ thuật kể chuyện</h2>
+
+      <h3>1. Cốt truyện đơn giản, “truyện không có cốt truyện”</h3>
+      <p>
+        <em>“Hai đứa trẻ”</em> của Thạch Lam là một tác phẩm độc đáo thuộc dạng “truyện không có cốt truyện”. Thay vì xây dựng hệ thống sự kiện kịch tính hay xung đột gay cấn, cốt truyện vận động theo trình tự thời gian tự nhiên của một ngày ở phố huyện nghèo từ lúc chiều tàn, đêm xuống cho đến khi chuyến tàu đêm đi qua.
+      </p>
+      <p>
+        Cách xây dựng này phản ánh sâu sắc cuộc sống đơn điệu, quẩn quanh của những kiếp người nghèo khổ nơi phố huyện. Việc tiết chế biến cố giúp nhà văn khai thác trọn vẹn thế giới nội tâm tinh tế của nhân vật và làm nổi bật biểu tượng chuyến tàu đêm — đại diện cho khát vọng hướng về ánh sáng và tương lai.
+      </p>
+
+      <h3>2. Điểm nhìn</h3>
+      <p>
+        Điểm nhìn trong truyện ngắn chủ yếu được đặt vào nhân vật Liên, đồng thời kết hợp linh hoạt với điểm nhìn của chính tác giả. Sự kết hợp độc đáo này giúp tái hiện chân thực bức tranh phố huyện nghèo cùng thế giới nội tâm tinh tế của Liên, tạo nên giọng điệu trữ tình, đậm chất thơ và bộc lộ tự nhiên niềm khao khát về một cuộc sống tươi sáng hơn.
+      </p>
+    </section>
+
+    <!-- IV. Phân tích nhân vật Liên -->
+    <section class="card" id="phan-4">
+      <h2>IV. Phân tích nhân vật Liên</h2>
+
+      <h3>1. Hoàn cảnh sống</h3>
+      <p>
+        Liên từng sống cùng gia đình ở Hà Nội. Khi cha mất việc, gia đình phải chuyển về phố huyện nghèo sinh sống. Liên được mẹ giao cho trông coi một gian hàng tạp hóa nhỏ xíu; chiều nào cô bé cũng dọn hàng, đếm hàng, tính tiền, ngồi trên chõng nhìn cảnh nhìn người phố huyện và thức đến khuya để chờ chuyến tàu từ Hà Nội về. Hoàn cảnh gia đình sa sút, khó khăn và eo hẹp.
+      </p>
+
+      <h3>2. Vẻ đẹp tâm hồn của Liên</h3>
+      <ul>
+        <li>
+          <strong>Tâm hồn nhạy cảm, tinh tế:</strong> Liên cảm nhận thiên nhiên bằng nhiều giác quan tinh tế như nhận ra <span class="quote">“mùi riêng của đất”</span>, ngắm nhìn <span class="quote">“phương tây đỏ rực”</span>, cảm nhận <span class="quote">“đêm mùa hạ như nhung và thoảng qua gió mát”</span>. Điều đó chứng tỏ tâm hồn Liên luôn rộng mở, gắn bó và yêu thương thế giới xung quanh, phản chiếu tình cảm sâu nặng của Thạch Lam với quê hương.
+        </li>
+        <li>
+          <strong>Đảm đang, tháo vát và giàu tình yêu thương:</strong> Liên vừa thay mẹ trông em vừa quán xuyến tiệm tạp hóa nhỏ. Cô luôn xót xa, động lòng thương trước những số phận khó khăn hơn mình như <span class="quote">“mấy đứa trẻ con nhà nghèo ở bên chợ”</span> hay mẹ con chị Tí vất vả mưu sinh. Qua nhân vật Liên, Thạch Lam gửi gắm lòng cảm thông sâu sắc với những kiếp người nghèo khó.
+        </li>
+      </ul>
+    </section>
+
+    <!-- V. Liên hệ với tác phẩm Gió lạnh đầu mùa -->
+    <section class="card" id="phan-5">
+      <h2>V. Liên hệ với tác phẩm “Gió lạnh đầu mùa”</h2>
+      <p>
+        Cả hai tác phẩm <em>“Hai đứa trẻ”</em> và <em>“Gió lạnh đầu mùa”</em> đều khai thác đề tài về trẻ em nông thôn trước Cách mạng tháng Tám, thể hiện sâu sắc cảm hứng nhân đạo và bức tranh hiện thực thời bấy giờ. Hai tác phẩm phản ánh chân thực cuộc sống mưu sinh vất vả cùng sự phân hóa giàu nghèo, đồng thời trân trọng thế giới tâm hồn trong sáng của trẻ thơ.
+      </p>
+      <p>
+        Dù chung mạch cảm xúc, mỗi truyện lại mang dấu ấn riêng: trong <em>“Hai đứa trẻ”</em>, cảnh mòn mỏi chờ chuyến tàu đêm đi qua phố huyện nghèo lột tả cuộc sống tù túng, quẩn quanh nhưng ẩn chứa khát vọng hướng về ánh sáng; trái lại, <em>“Gió lạnh đầu mùa”</em> gói gọn trong không gian ấm áp của xóm chợ, nơi những ứng xử đời thường và tình người chân thành giữa các em nhỏ đã xua tan cái giá lạnh khắc nghiệt của mùa đông.
+      </p>
+    </section>
+
+    <div class="bottom-cta">
+      <a href="#top-ar" class="btn-back-ar">🚆 Quay lại xem mô hình tàu lửa AR</a>
+    </div>
+  </main>
 
   <script>
     const viewer = document.querySelector('#train-viewer');
